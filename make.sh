@@ -79,9 +79,24 @@ APP_PATH="$BUILD_DIR/Build/Products/$CONFIGURATION/TextCompare.app"
 VERSION="${APP_VERSION:-$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Contents/Info.plist")}"
 PKG_PATH="$DIST_DIR/TextCompare-$VERSION.pkg"
 
+# pkgbuild components are "relocatable" by default: if Launch Services
+# already knows about a bundle with this identifier anywhere on disk (e.g.
+# a dev build you ran with `open`/Xcode), the installer silently installs
+# *there* instead of at --install-location. Force a plain, non-relocatable
+# install so it always lands in /Applications.
+STAGE_DIR="$BUILD_DIR/pkg-root"
+rm -rf "$STAGE_DIR"
+mkdir -p "$STAGE_DIR"
+cp -R "$APP_PATH" "$STAGE_DIR/"
+
+COMPONENT_PLIST="$BUILD_DIR/component.plist"
+pkgbuild --analyze --root "$STAGE_DIR" "$COMPONENT_PLIST"
+/usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$COMPONENT_PLIST"
+
 log "Packaging $APP_PATH -> $PKG_PATH (version $VERSION)"
 PKGBUILD_ARGS=(
-  --component "$APP_PATH"
+  --root "$STAGE_DIR"
+  --component-plist "$COMPONENT_PLIST"
   --identifier "$BUNDLE_ID"
   --version "$VERSION"
   --install-location "$INSTALL_LOCATION"
