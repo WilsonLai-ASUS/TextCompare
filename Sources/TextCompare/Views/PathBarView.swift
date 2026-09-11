@@ -9,8 +9,10 @@ struct PathBarView: View {
     var body: some View {
         VStack(spacing: 4) {
             HStack(spacing: 8) {
-                pathField(for: document.leftFile, pick: pickLeft)
-                pathField(for: document.rightFile, pick: pickRight)
+                pathField(for: document.leftFile, pick: pickLeft, isActive: document.activeSide == .left)
+                    .onTapGesture { document.activeSide = .left }
+                pathField(for: document.rightFile, pick: pickRight, isActive: document.activeSide == .right)
+                    .onTapGesture { document.activeSide = .right }
             }
             HStack(spacing: 8) {
                 infoStrip(for: document.leftFile)
@@ -21,7 +23,7 @@ struct PathBarView: View {
         .padding(.top, 8)
     }
 
-    private func pathField(for file: FileInfo?, pick: @escaping () -> Void) -> some View {
+    private func pathField(for file: FileInfo?, pick: @escaping () -> Void, isActive: Bool) -> some View {
         HStack(spacing: 4) {
             Text(file?.url.path ?? "(no file)")
                 .font(.system(size: 12, design: .monospaced))
@@ -32,12 +34,17 @@ struct PathBarView: View {
                 .padding(.vertical, 3)
                 .padding(.horizontal, 6)
                 .background(RoundedRectangle(cornerRadius: 4).fill(Color(nsColor: .controlBackgroundColor)))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 4)
+                        .strokeBorder(isActive ? Color.accentColor.opacity(0.8) : Color.clear, lineWidth: 1.5)
+                )
             Button(action: pick) {
                 Image(systemName: "folder")
             }
             .buttonStyle(.bordered)
         }
         .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
     }
 
     private func infoStrip(for file: FileInfo?) -> some View {

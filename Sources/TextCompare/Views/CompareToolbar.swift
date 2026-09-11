@@ -41,6 +41,14 @@ struct CompareToolbar: View {
                 Label("Reload", systemImage: "arrow.clockwise")
             }
 
+            Divider().frame(height: 18)
+
+            Button {
+                document.openSearch()
+            } label: {
+                Label("Find", systemImage: "magnifyingglass")
+            }
+
             Spacer()
         }
         .labelStyle(.titleAndIcon)

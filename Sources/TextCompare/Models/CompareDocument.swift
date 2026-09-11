@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import AppKit
 
 enum FilterMode: String, CaseIterable {
     case all = "All"
@@ -18,6 +19,23 @@ final class CompareDocument: ObservableObject {
     @Published var isLoading = false
     @Published var loadTime: TimeInterval = 0
     @Published var errorMessage: String?
+
+    /// The pane the user last clicked into — search, select-all, and copy
+    /// all target this side, mirroring Beyond Compare's active-pane model.
+    @Published var activeSide: PaneSide = .left {
+        didSet {
+            isSelectAllActive = false
+            refreshSearchMatches()
+        }
+    }
+
+    @Published var isSearchVisible = false
+    @Published var searchQuery = "" {
+        didSet { refreshSearchMatches() }
+    }
+    @Published var searchMatchRowIDs: [DiffRow.ID] = []
+    @Published var currentSearchMatch: Int = -1
+    @Published var isSelectAllActive = false
 
     /// Indices into `rows` for every non-"same" row, used for Next/Prev navigation.
     private var diffRowIndices: [Int] = []
@@ -74,6 +92,7 @@ final class CompareDocument: ObservableObject {
         loadTime = Date().timeIntervalSince(start)
         currentDiffIndex = -1
         isLoading = false
+        refreshSearchMatches()
     }
 
     func nextDiff() -> Int? {
@@ -99,6 +118,62 @@ final class CompareDocument: ObservableObject {
     func copyRowLeftToRight(_ row: DiffRow) {
         guard let text = row.left?.text, let url = rightFile?.url else { return }
         applyLineEdit(text, at: row, to: url, isLeft: false)
+    }
+
+    // MARK: - Search (⌘F), targeting whichever pane was last clicked
+
+    func openSearch() {
+        isSearchVisible = true
+    }
+
+    func closeSearch() {
+        isSearchVisible = false
+        searchQuery = ""
+        searchMatchRowIDs = []
+        currentSearchMatch = -1
+    }
+
+    private func refreshSearchMatches() {
+        guard isSearchVisible, !searchQuery.isEmpty else {
+            searchMatchRowIDs = []
+            currentSearchMatch = -1
+            return
+        }
+        let side = activeSide
+        searchMatchRowIDs = rows.compactMap { row in
+            let line = side == .left ? row.left : row.right
+            guard let text = line?.text, text.range(of: searchQuery, options: .caseInsensitive) != nil else { return nil }
+            return row.id
+        }
+        currentSearchMatch = searchMatchRowIDs.isEmpty ? -1 : 0
+    }
+
+    /// Returns the row id to scroll to, or nil if there are no matches.
+    func searchNext() -> DiffRow.ID? {
+        guard !searchMatchRowIDs.isEmpty else { return nil }
+        currentSearchMatch = (currentSearchMatch + 1) % searchMatchRowIDs.count
+        return searchMatchRowIDs[currentSearchMatch]
+    }
+
+    func searchPrev() -> DiffRow.ID? {
+        guard !searchMatchRowIDs.isEmpty else { return nil }
+        currentSearchMatch = (currentSearchMatch - 1 + searchMatchRowIDs.count) % searchMatchRowIDs.count
+        return searchMatchRowIDs[currentSearchMatch]
+    }
+
+    // MARK: - Select All (⌘A) / Copy (⌘C), targeting the active pane
+
+    func selectAllActiveSide() {
+        guard (activeSide == .left ? leftFile : rightFile) != nil else { return }
+        isSelectAllActive = true
+    }
+
+    func copyActiveSideText() {
+        let text = (activeSide == .left ? leftFile?.text : rightFile?.text) ?? ""
+        guard !text.isEmpty else { return }
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
     }
 
     private func applyLineEdit(_ text: String, at row: DiffRow, to url: URL, isLeft: Bool) {

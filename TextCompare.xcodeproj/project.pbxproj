@@ -17,6 +17,7 @@
 		6EF5F1106C23CA8843D9AE30 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B7D7D13D8EDBF38F412C027C /* Assets.xcassets */; };
 		CBEB29308FAFC8D5BB90689E /* DiffRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882EE303B56F1ECDF46E41BD /* DiffRowView.swift */; };
 		CFBFB417302BABA9D2883FB9 /* DiffTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2555236D1FAA2B9F9FBBD6 /* DiffTypes.swift */; };
+		DD11D067366AC9B4E551A056 /* SearchBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77564B35C08402AAC1605AD0 /* SearchBarView.swift */; };
 		F4A7AB8AA4F14EDE0B505747 /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94295EF62EA362FED2E984E /* CompareView.swift */; };
 		FDF2B0AE49E2C5EC336F5AB6 /* TextCompareApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462F99B8FC3F604026081D2E /* TextCompareApp.swift */; };
 /* End PBXBuildFile section */
@@ -28,6 +29,7 @@
 		5E7FC73C9BCE24F8608FFE91 /* PathBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathBarView.swift; sourceTree = "<group>"; };
 		5F2555236D1FAA2B9F9FBBD6 /* DiffTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffTypes.swift; sourceTree = "<group>"; };
 		69F817458C17F40B36207D75 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		77564B35C08402AAC1605AD0 /* SearchBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBarView.swift; sourceTree = "<group>"; };
 		7EA0941EA23DDBE89D50BAF2 /* FileInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileInspector.swift; sourceTree = "<group>"; };
 		882EE303B56F1ECDF46E41BD /* DiffRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffRowView.swift; sourceTree = "<group>"; };
 		96E179F9C4D76BF00C1E8C3F /* CompareToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareToolbar.swift; sourceTree = "<group>"; };
@@ -56,6 +58,7 @@
 				69F817458C17F40B36207D75 /* ContentView.swift */,
 				882EE303B56F1ECDF46E41BD /* DiffRowView.swift */,
 				5E7FC73C9BCE24F8608FFE91 /* PathBarView.swift */,
+				77564B35C08402AAC1605AD0 /* SearchBarView.swift */,
 				CB805D61DBBDC51954BA708C /* StatusBarView.swift */,
 			);
 			path = Views;
@@ -184,6 +187,7 @@
 				CFBFB417302BABA9D2883FB9 /* DiffTypes.swift in Sources */,
 				138F061F02AFE338B89F440C /* FileInspector.swift in Sources */,
 				5F8C8E016922EAF448BF9355 /* PathBarView.swift in Sources */,
+				DD11D067366AC9B4E551A056 /* SearchBarView.swift in Sources */,
 				6526DFFB93E94DB03B12EB07 /* StatusBarView.swift in Sources */,
 				FDF2B0AE49E2C5EC336F5AB6 /* TextCompareApp.swift in Sources */,
 			);

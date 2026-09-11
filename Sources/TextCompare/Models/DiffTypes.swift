@@ -7,6 +7,13 @@ enum RowKind {
     case removed    // present only on the left
 }
 
+/// Which pane the user last interacted with — determines which side
+/// keyboard search / select-all / copy apply to, mirroring Beyond Compare.
+enum PaneSide {
+    case left
+    case right
+}
+
 /// A span of a changed line that differs from its counterpart, for
 /// character-level ("intraline") highlighting.
 struct HighlightSpan: Identifiable {
