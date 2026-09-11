@@ -1,0 +1,34 @@
+name: TextCompare
+options:
+  bundleIdPrefix: com.asus
+  createIntermediateGroups: true
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    SWIFT_VERSION: "5.0"
+targets:
+  TextCompare:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Sources/TextCompare
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.asus.textcompare
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        INFOPLIST_KEY_CFBundleDisplayName: "Text Compare"
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+schemes:
+  TextCompare:
+    build:
+      targets:
+        TextCompare: all
+    run:
+      config: Debug

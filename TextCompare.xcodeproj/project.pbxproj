@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		138F061F02AFE338B89F440C /* FileInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA0941EA23DDBE89D50BAF2 /* FileInspector.swift */; };
+		34D138A1E307AB3432425F3D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F817458C17F40B36207D75 /* ContentView.swift */; };
+		39BE032E8B79C01627BE238B /* CompareDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C718ADC4BACFB9E8E5A13C /* CompareDocument.swift */; };
+		4C63868417AACD2AEC4B6CFF /* DiffEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5CC5F855D2AD948F4DD4EA /* DiffEngine.swift */; };
+		51C3107C3BB30BBC749D8F85 /* CompareToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E179F9C4D76BF00C1E8C3F /* CompareToolbar.swift */; };
+		5F8C8E016922EAF448BF9355 /* PathBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7FC73C9BCE24F8608FFE91 /* PathBarView.swift */; };
+		6526DFFB93E94DB03B12EB07 /* StatusBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB805D61DBBDC51954BA708C /* StatusBarView.swift */; };
+		6EF5F1106C23CA8843D9AE30 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B7D7D13D8EDBF38F412C027C /* Assets.xcassets */; };
+		CBEB29308FAFC8D5BB90689E /* DiffRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882EE303B56F1ECDF46E41BD /* DiffRowView.swift */; };
+		CFBFB417302BABA9D2883FB9 /* DiffTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2555236D1FAA2B9F9FBBD6 /* DiffTypes.swift */; };
+		F4A7AB8AA4F14EDE0B505747 /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94295EF62EA362FED2E984E /* CompareView.swift */; };
+		FDF2B0AE49E2C5EC336F5AB6 /* TextCompareApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462F99B8FC3F604026081D2E /* TextCompareApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		05C718ADC4BACFB9E8E5A13C /* CompareDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareDocument.swift; sourceTree = "<group>"; };
+		462F99B8FC3F604026081D2E /* TextCompareApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextCompareApp.swift; sourceTree = "<group>"; };
+		5D5CC5F855D2AD948F4DD4EA /* DiffEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffEngine.swift; sourceTree = "<group>"; };
+		5E7FC73C9BCE24F8608FFE91 /* PathBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathBarView.swift; sourceTree = "<group>"; };
+		5F2555236D1FAA2B9F9FBBD6 /* DiffTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffTypes.swift; sourceTree = "<group>"; };
+		69F817458C17F40B36207D75 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		7EA0941EA23DDBE89D50BAF2 /* FileInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileInspector.swift; sourceTree = "<group>"; };
+		882EE303B56F1ECDF46E41BD /* DiffRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffRowView.swift; sourceTree = "<group>"; };
+		96E179F9C4D76BF00C1E8C3F /* CompareToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareToolbar.swift; sourceTree = "<group>"; };
+		B7D7D13D8EDBF38F412C027C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CB805D61DBBDC51954BA708C /* StatusBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarView.swift; sourceTree = "<group>"; };
+		D94295EF62EA362FED2E984E /* CompareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareView.swift; sourceTree = "<group>"; };
+		F9159DD5644653B411A9CE1B /* TextCompare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TextCompare.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		59F28C6A04153B0E0B08394F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				05C718ADC4BACFB9E8E5A13C /* CompareDocument.swift */,
+				5D5CC5F855D2AD948F4DD4EA /* DiffEngine.swift */,
+				5F2555236D1FAA2B9F9FBBD6 /* DiffTypes.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		5D56EC7E40C5DCCB114299D5 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				96E179F9C4D76BF00C1E8C3F /* CompareToolbar.swift */,
+				D94295EF62EA362FED2E984E /* CompareView.swift */,
+				69F817458C17F40B36207D75 /* ContentView.swift */,
+				882EE303B56F1ECDF46E41BD /* DiffRowView.swift */,
+				5E7FC73C9BCE24F8608FFE91 /* PathBarView.swift */,
+				CB805D61DBBDC51954BA708C /* StatusBarView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5DA410EF376F3497F68A6B34 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				7EA0941EA23DDBE89D50BAF2 /* FileInspector.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		69742D38CC54BA8FF554B00D /* TextCompare */ = {
+			isa = PBXGroup;
+			children = (
+				B7D7D13D8EDBF38F412C027C /* Assets.xcassets */,
+				462F99B8FC3F604026081D2E /* TextCompareApp.swift */,
+				59F28C6A04153B0E0B08394F /* Models */,
+				5DA410EF376F3497F68A6B34 /* Utilities */,
+				5D56EC7E40C5DCCB114299D5 /* Views */,
+			);
+			path = TextCompare;
+			sourceTree = "<group>";
+		};
+		701AB190D68F65A3A901EE27 = {
+			isa = PBXGroup;
+			children = (
+				8C120073FD409DE1A8F080B4 /* Sources */,
+				E0F0A0581066AEF40369C376 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8C120073FD409DE1A8F080B4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				69742D38CC54BA8FF554B00D /* TextCompare */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		E0F0A0581066AEF40369C376 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F9159DD5644653B411A9CE1B /* TextCompare.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6A849F7571C55CB78C3A76D4 /* TextCompare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EDFF4B47CEC508E12051C31D /* Build configuration list for PBXNativeTarget "TextCompare" */;
+			buildPhases = (
+				A6D395C7AB7F14AA0108D0EE /* Sources */,
+				6A04AB4D0746809E408C6410 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TextCompare;
+			packageProductDependencies = (
+			);
+			productName = TextCompare;
+			productReference = F9159DD5644653B411A9CE1B /* TextCompare.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		80A7B71EBBCE7D3D7D706B27 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					6A849F7571C55CB78C3A76D4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 92DB3A5BED5B877D20529386 /* Build configuration list for PBXProject "TextCompare" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 701AB190D68F65A3A901EE27;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E0F0A0581066AEF40369C376 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6A849F7571C55CB78C3A76D4 /* TextCompare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6A04AB4D0746809E408C6410 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EF5F1106C23CA8843D9AE30 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A6D395C7AB7F14AA0108D0EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39BE032E8B79C01627BE238B /* CompareDocument.swift in Sources */,
+				51C3107C3BB30BBC749D8F85 /* CompareToolbar.swift in Sources */,
+				F4A7AB8AA4F14EDE0B505747 /* CompareView.swift in Sources */,
+				34D138A1E307AB3432425F3D /* ContentView.swift in Sources */,
+				4C63868417AACD2AEC4B6CFF /* DiffEngine.swift in Sources */,
+				CBEB29308FAFC8D5BB90689E /* DiffRowView.swift in Sources */,
+				CFBFB417302BABA9D2883FB9 /* DiffTypes.swift in Sources */,
+				138F061F02AFE338B89F440C /* FileInspector.swift in Sources */,
+				5F8C8E016922EAF448BF9355 /* PathBarView.swift in Sources */,
+				6526DFFB93E94DB03B12EB07 /* StatusBarView.swift in Sources */,
+				FDF2B0AE49E2C5EC336F5AB6 /* TextCompareApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		90634D6253952628E2CD9827 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Text Compare";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asus.textcompare;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BB7C6573B4CAC8B17511B791 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Text Compare";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asus.textcompare;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C058552D0B1032BB39DEB4F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D69628F0C077DEEBA14EC149 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		92DB3A5BED5B877D20529386 /* Build configuration list for PBXProject "TextCompare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C058552D0B1032BB39DEB4F1 /* Debug */,
+				D69628F0C077DEEBA14EC149 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EDFF4B47CEC508E12051C31D /* Build configuration list for PBXNativeTarget "TextCompare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90634D6253952628E2CD9827 /* Debug */,
+				BB7C6573B4CAC8B17511B791 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 80A7B71EBBCE7D3D7D706B27 /* Project object */;
+}
