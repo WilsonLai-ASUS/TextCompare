@@ -49,6 +49,14 @@ struct CompareToolbar: View {
                 Label("Find", systemImage: "magnifyingglass")
             }
 
+            Button {
+                document.isCfgMode.toggle()
+            } label: {
+                Label("CFG", systemImage: "list.bullet.rectangle")
+            }
+            .buttonStyle(.bordered)
+            .tint(document.isCfgMode ? Color.accentColor : nil)
+
             Spacer()
         }
         .labelStyle(.titleAndIcon)

@@ -8,7 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		138F061F02AFE338B89F440C /* FileInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA0941EA23DDBE89D50BAF2 /* FileInspector.swift */; };
+		204B95C7761884F1ECB70852 /* KeyValueDiffBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C28E7B9192DCE6AD493E51D /* KeyValueDiffBuilderTests.swift */; };
+		24963E10978A9DC88B3EFD09 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F566EE5C0526B3272A8CE46 /* SmokeTests.swift */; };
 		34D138A1E307AB3432425F3D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F817458C17F40B36207D75 /* ContentView.swift */; };
+		396B507C0B35B010F176E926 /* KeyValueDiffBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BAA9183BB107F560F0F6D65 /* KeyValueDiffBuilder.swift */; };
 		39BE032E8B79C01627BE238B /* CompareDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C718ADC4BACFB9E8E5A13C /* CompareDocument.swift */; };
 		4C63868417AACD2AEC4B6CFF /* DiffEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5CC5F855D2AD948F4DD4EA /* DiffEngine.swift */; };
 		51C3107C3BB30BBC749D8F85 /* CompareToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E179F9C4D76BF00C1E8C3F /* CompareToolbar.swift */; };
@@ -19,11 +22,24 @@
 		CFBFB417302BABA9D2883FB9 /* DiffTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2555236D1FAA2B9F9FBBD6 /* DiffTypes.swift */; };
 		DD11D067366AC9B4E551A056 /* SearchBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77564B35C08402AAC1605AD0 /* SearchBarView.swift */; };
 		F4A7AB8AA4F14EDE0B505747 /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94295EF62EA362FED2E984E /* CompareView.swift */; };
+		F65F992624C661DCAB03761D /* CompareDocumentCfgModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C575D36321E43B1FAC01277B /* CompareDocumentCfgModeTests.swift */; };
 		FDF2B0AE49E2C5EC336F5AB6 /* TextCompareApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462F99B8FC3F604026081D2E /* TextCompareApp.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		3973B1DDFD2B3EE40F3C5876 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 80A7B71EBBCE7D3D7D706B27 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A849F7571C55CB78C3A76D4;
+			remoteInfo = TextCompare;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		05C718ADC4BACFB9E8E5A13C /* CompareDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareDocument.swift; sourceTree = "<group>"; };
+		0BAA9183BB107F560F0F6D65 /* KeyValueDiffBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyValueDiffBuilder.swift; sourceTree = "<group>"; };
+		2C28E7B9192DCE6AD493E51D /* KeyValueDiffBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyValueDiffBuilderTests.swift; sourceTree = "<group>"; };
 		462F99B8FC3F604026081D2E /* TextCompareApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextCompareApp.swift; sourceTree = "<group>"; };
 		5D5CC5F855D2AD948F4DD4EA /* DiffEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffEngine.swift; sourceTree = "<group>"; };
 		5E7FC73C9BCE24F8608FFE91 /* PathBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathBarView.swift; sourceTree = "<group>"; };
@@ -32,20 +48,42 @@
 		77564B35C08402AAC1605AD0 /* SearchBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBarView.swift; sourceTree = "<group>"; };
 		7EA0941EA23DDBE89D50BAF2 /* FileInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileInspector.swift; sourceTree = "<group>"; };
 		882EE303B56F1ECDF46E41BD /* DiffRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffRowView.swift; sourceTree = "<group>"; };
+		94EDE65AC5C63ABD94BF4C0F /* TextCompareTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TextCompareTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		96E179F9C4D76BF00C1E8C3F /* CompareToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareToolbar.swift; sourceTree = "<group>"; };
+		9F566EE5C0526B3272A8CE46 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
 		B7D7D13D8EDBF38F412C027C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C575D36321E43B1FAC01277B /* CompareDocumentCfgModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareDocumentCfgModeTests.swift; sourceTree = "<group>"; };
 		CB805D61DBBDC51954BA708C /* StatusBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarView.swift; sourceTree = "<group>"; };
 		D94295EF62EA362FED2E984E /* CompareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareView.swift; sourceTree = "<group>"; };
 		F9159DD5644653B411A9CE1B /* TextCompare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TextCompare.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0484BCF3061DC75F767C5742 /* TextCompareTests */ = {
+			isa = PBXGroup;
+			children = (
+				C575D36321E43B1FAC01277B /* CompareDocumentCfgModeTests.swift */,
+				2C28E7B9192DCE6AD493E51D /* KeyValueDiffBuilderTests.swift */,
+				9F566EE5C0526B3272A8CE46 /* SmokeTests.swift */,
+			);
+			path = TextCompareTests;
+			sourceTree = "<group>";
+		};
+		341FEEBEC2376119A7C0B571 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				0484BCF3061DC75F767C5742 /* TextCompareTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
 		59F28C6A04153B0E0B08394F /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				05C718ADC4BACFB9E8E5A13C /* CompareDocument.swift */,
 				5D5CC5F855D2AD948F4DD4EA /* DiffEngine.swift */,
 				5F2555236D1FAA2B9F9FBBD6 /* DiffTypes.swift */,
+				0BAA9183BB107F560F0F6D65 /* KeyValueDiffBuilder.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -88,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				8C120073FD409DE1A8F080B4 /* Sources */,
+				341FEEBEC2376119A7C0B571 /* Tests */,
 				E0F0A0581066AEF40369C376 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -104,6 +143,7 @@
 			isa = PBXGroup;
 			children = (
 				F9159DD5644653B411A9CE1B /* TextCompare.app */,
+				94EDE65AC5C63ABD94BF4C0F /* TextCompareTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -128,6 +168,24 @@
 			productName = TextCompare;
 			productReference = F9159DD5644653B411A9CE1B /* TextCompare.app */;
 			productType = "com.apple.product-type.application";
+		};
+		BEA6F19CB1EF191B61829E5D /* TextCompareTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3DDC476BD7F66376645A1CDB /* Build configuration list for PBXNativeTarget "TextCompareTests" */;
+			buildPhases = (
+				A28373789BA0B2397AE166C1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8CA70819D80E9762727408A9 /* PBXTargetDependency */,
+			);
+			name = TextCompareTests;
+			packageProductDependencies = (
+			);
+			productName = TextCompareTests;
+			productReference = 94EDE65AC5C63ABD94BF4C0F /* TextCompareTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -158,6 +216,7 @@
 			projectRoot = "";
 			targets = (
 				6A849F7571C55CB78C3A76D4 /* TextCompare */,
+				BEA6F19CB1EF191B61829E5D /* TextCompareTests */,
 			);
 		};
 /* End PBXProject section */
@@ -174,6 +233,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		A28373789BA0B2397AE166C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F65F992624C661DCAB03761D /* CompareDocumentCfgModeTests.swift in Sources */,
+				204B95C7761884F1ECB70852 /* KeyValueDiffBuilderTests.swift in Sources */,
+				24963E10978A9DC88B3EFD09 /* SmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A6D395C7AB7F14AA0108D0EE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -186,6 +255,7 @@
 				CBEB29308FAFC8D5BB90689E /* DiffRowView.swift in Sources */,
 				CFBFB417302BABA9D2883FB9 /* DiffTypes.swift in Sources */,
 				138F061F02AFE338B89F440C /* FileInspector.swift in Sources */,
+				396B507C0B35B010F176E926 /* KeyValueDiffBuilder.swift in Sources */,
 				5F8C8E016922EAF448BF9355 /* PathBarView.swift in Sources */,
 				DD11D067366AC9B4E551A056 /* SearchBarView.swift in Sources */,
 				6526DFFB93E94DB03B12EB07 /* StatusBarView.swift in Sources */,
@@ -194,6 +264,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8CA70819D80E9762727408A9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A849F7571C55CB78C3A76D4 /* TextCompare */;
+			targetProxy = 3973B1DDFD2B3EE40F3C5876 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		90634D6253952628E2CD9827 /* Debug */ = {
@@ -218,6 +296,24 @@
 				SDKROOT = macosx;
 			};
 			name = Debug;
+		};
+		9843E3905ABEAF0586146FCB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asus.textcompare.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TextCompare.app/Contents/MacOS/TextCompare";
+			};
+			name = Release;
 		};
 		BB7C6573B4CAC8B17511B791 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -361,9 +457,36 @@
 			};
 			name = Release;
 		};
+		DBFCF77BA8BDFF4C6FBF90DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asus.textcompare.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TextCompare.app/Contents/MacOS/TextCompare";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		3DDC476BD7F66376645A1CDB /* Build configuration list for PBXNativeTarget "TextCompareTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBFCF77BA8BDFF4C6FBF90DD /* Debug */,
+				9843E3905ABEAF0586146FCB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		92DB3A5BED5B877D20529386 /* Build configuration list for PBXProject "TextCompare" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

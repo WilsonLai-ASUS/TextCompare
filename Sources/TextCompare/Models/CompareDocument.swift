@@ -15,6 +15,11 @@ final class CompareDocument: ObservableObject {
     @Published var rightFile: FileInfo?
     @Published var rows: [DiffRow] = []
     @Published var filter: FilterMode = .all
+    /// CFG mode: compare `key=value` lines by key instead of by line
+    /// position, so reordered keys aren't reported as spurious diffs.
+    @Published var isCfgMode: Bool = false {
+        didSet { recompute() }
+    }
     @Published var currentDiffIndex: Int = -1
     @Published var isLoading = false
     @Published var loadTime: TimeInterval = 0
@@ -87,7 +92,9 @@ final class CompareDocument: ObservableObject {
         }
         isLoading = true
         let start = Date()
-        rows = DiffBuilder.buildRows(leftText: l.text, rightText: r.text)
+        rows = isCfgMode
+            ? KeyValueDiffBuilder.buildRows(leftText: l.text, rightText: r.text)
+            : DiffBuilder.buildRows(leftText: l.text, rightText: r.text)
         diffRowIndices = rows.indices.filter { rows[$0].kind != .same }
         loadTime = Date().timeIntervalSince(start)
         currentDiffIndex = -1

@@ -115,8 +115,10 @@ enum DiffBuilder {
     }
 
     /// Character-level diff between two lines, returning the ranges (within
-    /// each line) that are NOT shared, for highlighting.
-    private static func intralineHighlights(_ left: String, _ right: String) -> ([HighlightSpan], [HighlightSpan]) {
+    /// each line) that are NOT shared, for highlighting. Also used by
+    /// `KeyValueDiffBuilder` to highlight the differing value portion of a
+    /// CFG-mode "changed" row.
+    static func intralineHighlights(_ left: String, _ right: String) -> ([HighlightSpan], [HighlightSpan]) {
         let leftChars = Array(left)
         let rightChars = Array(right)
         let ops = DiffEngine.diff(leftChars, rightChars)
