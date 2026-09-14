@@ -72,9 +72,36 @@ final class CompareDocument: ObservableObject {
         }
     }
 
+    /// Reload only touches file-backed sides — `FileInfo.url` is nil for a
+    /// pasted side, so it's skipped here for free.
     func reload() {
         if let l = leftFile?.url { load(l, isLeft: true) }
         if let r = rightFile?.url { load(r, isLeft: false) }
+    }
+
+    // MARK: - Paste (button, Cmd+V, drag-drop of plain text)
+
+    func pasteLeft(_ text: String) { paste(text, isLeft: true) }
+    func pasteRight(_ text: String) { paste(text, isLeft: false) }
+
+    /// Entry point for the path bar's paste button.
+    func pasteLeftFromClipboard() { pasteFromClipboard(isLeft: true) }
+    func pasteRightFromClipboard() { pasteFromClipboard(isLeft: false) }
+
+    /// Entry point for Cmd+V, mirroring the activeSide-targeted
+    /// Cmd+A/Cmd+C/Cmd+F shortcuts.
+    func pasteActiveSide() { pasteFromClipboard(isLeft: activeSide == .left) }
+
+    private func pasteFromClipboard(isLeft: Bool) {
+        guard let text = NSPasteboard.general.string(forType: .string) else { return }
+        paste(text, isLeft: isLeft)
+    }
+
+    private func paste(_ text: String, isLeft: Bool) {
+        let info = FileInfo.fromPasted(text)
+        if isLeft { leftFile = info } else { rightFile = info }
+        errorMessage = nil
+        recompute()
     }
 
     func swap() {
@@ -118,13 +145,13 @@ final class CompareDocument: ObservableObject {
     /// vice versa, mirroring Beyond Compare's per-section "copy to other
     /// side" actions from the toolbar.
     func copyRowRightToLeft(_ row: DiffRow) {
-        guard let text = row.right?.text, let url = leftFile?.url else { return }
-        applyLineEdit(text, at: row, to: url, isLeft: true)
+        guard let text = row.right?.text, leftFile != nil else { return }
+        applyLineEdit(text, at: row, isLeft: true)
     }
 
     func copyRowLeftToRight(_ row: DiffRow) {
-        guard let text = row.left?.text, let url = rightFile?.url else { return }
-        applyLineEdit(text, at: row, to: url, isLeft: false)
+        guard let text = row.left?.text, rightFile != nil else { return }
+        applyLineEdit(text, at: row, isLeft: false)
     }
 
     // MARK: - Search (⌘F), targeting whichever pane was last clicked
@@ -183,9 +210,9 @@ final class CompareDocument: ObservableObject {
         pasteboard.setString(text, forType: .string)
     }
 
-    private func applyLineEdit(_ text: String, at row: DiffRow, to url: URL, isLeft: Bool) {
+    private func applyLineEdit(_ text: String, at row: DiffRow, isLeft: Bool) {
         // Line-accurate patch: rewrite the target line by its line number
-        // within the target file, then reload both sides.
+        // within the target side's text.
         guard let lineNo = (isLeft ? row.left?.number : row.right?.number) ?? row.right?.number ?? row.left?.number else { return }
         guard let info = isLeft ? leftFile : rightFile else { return }
         var lines = info.text.components(separatedBy: "\n")
@@ -196,11 +223,30 @@ final class CompareDocument: ObservableObject {
             lines.append(text)
         }
         let newText = lines.joined(separator: "\n")
-        do {
-            try newText.write(to: url, atomically: true, encoding: .utf8)
-            reload()
-        } catch {
-            errorMessage = "Failed to write \(url.lastPathComponent): \(error.localizedDescription)"
+
+        switch info.source {
+        case .file(let url):
+            do {
+                try newText.write(to: url, atomically: true, encoding: .utf8)
+                reload()
+            } catch {
+                errorMessage = "Failed to write \(url.lastPathComponent): \(error.localizedDescription)"
+            }
+        case .pasted:
+            // No file to write back to — just update the in-memory text and
+            // re-diff. The paste timestamp is preserved (not reset via
+            // `.fromPasted`) by copying `info` with only `text`/`byteSize`
+            // changed.
+            let updated = FileInfo(
+                source: info.source,
+                text: newText,
+                encodingName: info.encodingName,
+                byteSize: Data(newText.utf8).count,
+                lineEnding: info.lineEnding,
+                modifiedDate: info.modifiedDate
+            )
+            if isLeft { leftFile = updated } else { rightFile = updated }
+            recompute()
         }
     }
 }

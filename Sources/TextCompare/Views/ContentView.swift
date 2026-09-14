@@ -35,10 +35,13 @@ struct ContentView: View {
                 Button("") { document.copyActiveSideText() }
                     .keyboardShortcut("c", modifiers: .command)
                     .hidden()
+                Button("") { document.pasteActiveSide() }
+                    .keyboardShortcut("v", modifiers: .command)
+                    .hidden()
             }
         }
         .frame(minWidth: 900, minHeight: 560)
-        .onDrop(of: [.fileURL], isTargeted: nil) { providers in
+        .onDrop(of: [.fileURL, .plainText], isTargeted: nil) { providers in
             handleDrop(providers)
         }
         .onChange(of: document.isSearchVisible) { isVisible in
@@ -58,18 +61,34 @@ struct ContentView: View {
         }
     }
 
-    /// Dropping two files onto the window loads them left/right in the
-    /// order dropped; dropping one onto an empty side fills that side.
+    /// Dropping two files (or text selections) onto the window loads them
+    /// left/right in the order dropped; dropping one onto an empty side
+    /// fills that side. A dropped file URL takes priority; a plain-text
+    /// drag with no URL (e.g. a text selection from another app) is loaded
+    /// the same way a paste would be.
     private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
         guard !providers.isEmpty else { return false }
         for (index, provider) in providers.enumerated() {
-            _ = provider.loadObject(ofClass: URL.self) { url, _ in
-                guard let url else { return }
-                DispatchQueue.main.async {
-                    if document.leftFile == nil || (index == 0 && document.rightFile != nil) {
-                        document.openLeft(url)
-                    } else {
-                        document.openRight(url)
+            if provider.canLoadObject(ofClass: URL.self) {
+                _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                    guard let url else { return }
+                    DispatchQueue.main.async {
+                        if document.leftFile == nil || (index == 0 && document.rightFile != nil) {
+                            document.openLeft(url)
+                        } else {
+                            document.openRight(url)
+                        }
+                    }
+                }
+            } else if provider.canLoadObject(ofClass: NSString.self) {
+                _ = provider.loadObject(ofClass: NSString.self) { object, _ in
+                    guard let text = object as? String else { return }
+                    DispatchQueue.main.async {
+                        if document.leftFile == nil || (index == 0 && document.rightFile != nil) {
+                            document.pasteLeft(text)
+                        } else {
+                            document.pasteRight(text)
+                        }
                     }
                 }
             }

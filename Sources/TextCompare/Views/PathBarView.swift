@@ -9,9 +9,9 @@ struct PathBarView: View {
     var body: some View {
         VStack(spacing: 4) {
             HStack(spacing: 8) {
-                pathField(for: document.leftFile, pick: pickLeft, isActive: document.activeSide == .left)
+                pathField(for: document.leftFile, pick: pickLeft, paste: document.pasteLeftFromClipboard, isActive: document.activeSide == .left)
                     .onTapGesture { document.activeSide = .left }
-                pathField(for: document.rightFile, pick: pickRight, isActive: document.activeSide == .right)
+                pathField(for: document.rightFile, pick: pickRight, paste: document.pasteRightFromClipboard, isActive: document.activeSide == .right)
                     .onTapGesture { document.activeSide = .right }
             }
             HStack(spacing: 8) {
@@ -23,9 +23,9 @@ struct PathBarView: View {
         .padding(.top, 8)
     }
 
-    private func pathField(for file: FileInfo?, pick: @escaping () -> Void, isActive: Bool) -> some View {
+    private func pathField(for file: FileInfo?, pick: @escaping () -> Void, paste: @escaping () -> Void, isActive: Bool) -> some View {
         HStack(spacing: 4) {
-            Text(file?.url.path ?? "(no file)")
+            Text(displayPath(for: file))
                 .font(.system(size: 12, design: .monospaced))
                 .lineLimit(1)
                 .truncationMode(.head)
@@ -42,15 +42,25 @@ struct PathBarView: View {
                 Image(systemName: "folder")
             }
             .buttonStyle(.bordered)
+            Button(action: paste) {
+                Image(systemName: "doc.on.clipboard")
+            }
+            .buttonStyle(.bordered)
+            .help("Paste text from clipboard")
         }
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())
     }
 
+    private func displayPath(for file: FileInfo?) -> String {
+        guard let file else { return "(no file)" }
+        return file.url?.path ?? "(Pasted text)"
+    }
+
     private func infoStrip(for file: FileInfo?) -> some View {
         HStack(spacing: 10) {
             if let file {
-                Text(file.modifiedDate.map(Self.dateFormatter.string) ?? "")
+                Text(dateOrPasteTime(for: file))
                 Text("\(file.byteSize) bytes")
                 Text(file.encodingName)
                 Text(file.lineEnding.rawValue)
@@ -63,10 +73,23 @@ struct PathBarView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    private func dateOrPasteTime(for file: FileInfo) -> String {
+        if let pastedAt = file.pastedAt {
+            return "Pasted at \(Self.timeFormatter.string(from: pastedAt))"
+        }
+        return file.modifiedDate.map(Self.dateFormatter.string) ?? ""
+    }
+
     private static let dateFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateStyle = .medium
         f.timeStyle = .medium
+        return f
+    }()
+
+    private static let timeFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "HH:mm:ss"
         return f
     }()
 
